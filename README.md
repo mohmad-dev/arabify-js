@@ -82,7 +82,13 @@ arabicSlugify('أهلاً بك في القاهرة 2026', { transliterate: true 
 // "ahla-bk-fy-alqahrh-2026"
 
 matchesArabic('مُصْطَفَى خَالِد', 'مصطفي'); // true
+matchesArabic('أحمد إبراهيم', 'ابراهيم احمد'); // true
+matchesArabic('أحمد إبراهيم', 'احمد خالد'); // false
 ```
+
+`matchesArabic` normalizes the text and query, then checks each whitespace-separated
+term as a substring. The terms can appear in any order. One missing term makes the
+match fail. An empty query still matches.
 
 ## Scripts
 

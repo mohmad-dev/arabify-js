@@ -95,6 +95,12 @@ describe('arabicSlugify & matchesArabic', () => {
     expect(arabicSlugify('أهلاً بك في القاهرة 2026', { transliterate: true })).toBe('ahla-bk-fy-alqahrh-2026');
   });
 
+  it('matches every normalized query term in any order', () => {
+    expect(matchesArabic('أحمد إبراهيم', 'ابراهيم احمد')).toBe(true);
+    expect(matchesArabic('مَدْرَسَةُ النُّورِ الجَدِيدَة', '  الجديده\tمدرسه  ')).toBe(true);
+    expect(matchesArabic('أحمد إبراهيم', 'احمد خالد')).toBe(false);
+  });
+
   it('performs smart normalized Arabic search matching', () => {
     expect(matchesArabic('أحمد إبراهيم', 'احمد')).toBe(true);
     expect(matchesArabic('مُصْطَفَى خَالِد', 'مصطفي')).toBe(true);

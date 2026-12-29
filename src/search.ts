@@ -1,7 +1,7 @@
 import { normalizeArabic } from './normalize.js';
 
 /**
- * Check whether an Arabic text matches a search query after Arabic normalization.
+ * Match every normalized query term as a substring, in any order.
  */
 export function matchesArabic(text: string, query: string): boolean {
   const normalizedQuery = normalizeArabic(query);
@@ -10,5 +10,5 @@ export function matchesArabic(text: string, query: string): boolean {
   }
 
   const normalizedText = normalizeArabic(text);
-  return normalizedText.includes(normalizedQuery);
+  return normalizedQuery.split(' ').every((term) => normalizedText.includes(term));
 }
